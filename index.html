@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Livraria — Catálogo</title>
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header headerbar">
+    <div class="container">
+      <div class="site-header">
+        <div class="brand">
+          <div class="logo">L</div>
+          <div>
+            <div style="font-weight:700">Livraria Encanto</div>
+            <div class="small text-muted">Curadoria cuidadosa e ambiente acolhedor</div>
+          </div>
+        </div>
+        <nav>
+          <a href="admin.html" class="btn btn-ghost">Área administrativa</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Catálogo</h1>
+    <p class="text-muted">Explore nosso acervo selecionado</p>
+
+    <section id="catalog" class="row mt-8" aria-live="polite"></section>
+  </main>
+
+  <script type="module">
+    import { renderCatalog } from './assets/js/app.js';
+    const catalog = document.getElementById('catalog');
+    renderCatalog(catalog);
+
+    document.addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('button[data-id]');
+      if(!btn) return;
+      const id = btn.getAttribute('data-id');
+      const { loadBooks } = await import('./assets/js/data.js');
+      const books = loadBooks();
+      const b = books.find(x => x.id === id);
+      if(b){
+        const html = `Título: ${b.title}\nAutor: ${b.author}\nPreço: R$ ${Number(b.price).toFixed(2)}`;
+        alert(html);
+      }
+    });
+  </script>
+</body>
+</html>
